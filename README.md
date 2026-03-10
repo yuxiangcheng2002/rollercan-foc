@@ -1,8 +1,14 @@
 # RollerCAN FOC — Research Notes
 
+> **Focus: smartknob-style haptics + torque amplification for hand-mounted direct-drive applications**
+
 Deep-dive research on Field-Oriented Control as implemented in the **M5Stack Unit-RollerCAN**
 module. Intended for engineers who want to understand the hardware, modify the open-source
 firmware, and build applications on top of the CAN/I2C interface.
+
+Chapters 11–12 specifically target wearable haptic applications: implementing virtual detents,
+end stops, and texture rendering in firmware (Ch. 11), and selecting/sizing speed reducers to
+amplify the motor's torque for direct-drive hand interaction (Ch. 12).
 
 ---
 
@@ -38,6 +44,8 @@ firmware, and build applications on top of the CAN/I2C interface.
 | 8 | [08-editing-the-firmware.md](research/08-editing-the-firmware.md) | Toolchain, flashing, hacking |
 | 9 | [09-advanced-topics.md](research/09-advanced-topics.md) | Field weakening, cogging, thermal |
 | 10 | [10-practical-examples.md](research/10-practical-examples.md) | Real code examples |
+| 11 | [11-haptic-design.md](research/11-haptic-design.md) | Smartknob-style haptics: detents, end stops, texture |
+| 12 | [12-torque-amplification.md](research/12-torque-amplification.md) | Speed reducers for direct-drive hand interaction |
 
 ---
 
@@ -53,6 +61,8 @@ Recommended reading order for someone new to FOC:
 **01 → 02 → 03 → 04 → 05 → 06** (then 07–10 as needed).
 
 If you already know FOC theory, jump straight to **04 → 05 → 06**.
+
+For haptic application development: **03 → 05 → 09 → 11 → 12**.
 
 ---
 

@@ -140,6 +140,49 @@ first-power-on checklist.
 
 ---
 
+### Chapter 11 — Smartknob-Style Haptics with RollerCAN
+**File:** `11-haptic-design.md`
+
+Covers the full design of a haptic feedback engine for the RollerCAN, inspired by the
+smartknob open-source project. Topics: what haptic feedback means for a motorized knob
+(virtual detents, snap points, end stops, friction simulation, texture rendering); the
+sinusoidal detent snap curve (`τ = -A × sin(2π × θ_err / δ)`) and how it produces realistic
+click-stop feel; detent strength vs. detent count tradeoffs and encoder resolution limits
+(14-bit / 16384 counts/rev → max ~100 clean detents); implementation architecture in STM32
+firmware (inject `iq_curr_pi_target` from a haptic engine in `Loop_Control()`); complete C
+code for detent torque calculation; virtual end stop spring model; texture rendering via
+spatial-frequency sinusoidal current injection; latency analysis (haptic engine at ~1.18 kHz,
+current loop at ~3.9 kHz); new CAN/I2C registers for haptic mode switching and parameter
+configuration; and gotchas including integral windup, cogging superposition, and overcurrent
+protection.
+
+**Prerequisites:** Chapters 03, 05, 07, 09.
+**Read before:** Chapter 12 (for a complete wearable haptic device design).
+
+---
+
+### Chapter 12 — Speed Reducers for Direct-Drive Hand Interaction
+**File:** `12-torque-amplification.md`
+
+Covers torque amplification strategies to make RollerCAN useful for wearable hand haptics.
+The D3504 motor's burst torque (0.065 N·m) produces only ~2.2 N at a 30 mm fingertip lever —
+marginal for strong haptic feedback. This chapter targets 0.5–2.0 N·m at the output shaft via
+a 5:1–15:1 speed reducer. Four reducer types analyzed in depth: (1) **Planetary gearbox** —
+ratios 3:1–10:1, off-shelf, moderate backlash, backdriveable at low ratios; (2) **Cycloidal
+drive** — ratios 6:1–100:1, near-zero backlash, same OD as motor, backdriveable below 20:1,
+DIY-printable; (3) **Harmonic drive** — zero backlash, ultra-compact, but NOT backdriveable
+at useful ratios — avoid for haptics; (4) **Capstan drive** (cable/tendon) — 5:1–20:1,
+near-zero backlash, best backdrivability, no added inertia, motor mounts remotely on wrist.
+Includes a full comparison table, torque budget worked example (8:1 capstan → 0.504 N·m →
+16.8 N at 30 mm lever), reflected inertia analysis (`J = N² × J_motor`), backdrivability
+math, 3D-printable design references, and firmware changes for gear-ratio-scaled position
+and haptic engine.
+
+**Prerequisites:** Chapter 11 (haptic engine context helpful but not required).
+**Recommended after:** Chapter 11.
+
+---
+
 ## Recommended Reading Orders
 
 ### Path A — "I'm new to FOC"
@@ -164,6 +207,13 @@ That's all you need.
 ```
 03 → 07 → 05 (ISR timing section)
 ```
+
+### Path E — "I want to build a haptic knob / wearable haptic device"
+```
+03 → 05 → 09 → 11 → 12
+```
+Chapter 11 gives you the firmware haptic engine; Chapter 12 tells you which reducer to use
+and how to size it. Read Chapter 06 for CAN/I2C haptic command integration.
 
 ---
 
